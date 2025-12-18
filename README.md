@@ -1,36 +1,103 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ConsultantApprovals
 
-## Getting Started
+A platform for consultants to request and record client approvals throughout a project, without requiring clients to create accounts.
 
-First, run the development server:
+## Live Demo
+
+[Your Vercel URL here]
+
+## What I Built
+
+I focused on the **complete approval workflow** with projects and sequential steps:
+
+1. **Consultant Authentication** - Sign up/login to manage projects
+2. **Projects** - Container for organizing approval steps per client
+3. **Sequential Steps** - Multiple approval stages within a project (e.g., concept → floor plan → materials → final)
+4. **File Uploads** - Attach PDFs, images, documents to each step
+5. **Public Approval Links** - Shareable links that clients can use without signing up
+6. **Approve/Request Changes Flow** - Clients can approve or request revisions
+7. **Re-request After Rejection** - Consultants can update and re-submit rejected steps
+8. **Audit Trail** - Full history of all responses on each step
+
+### Flow
+
+1. Consultant creates a **Project** (e.g., "Smith Residence Design")
+2. Adds **Steps** to the project (e.g., "Floor Plan v1", "Materials Selection")
+3. Each step can have **files attached** (PDFs, images, etc.)
+4. Consultant shares the **approval link** with the client
+5. Client reviews and either **approves** or **requests changes**
+6. If changes requested, consultant **updates the step** and re-requests approval
+7. Once approved, move to the next step
+
+## What I Left Out
+
+- **Email notifications** - Would integrate with Resend/SendGrid
+- **Step reordering** - Drag-and-drop to reorder steps
+- **Project templates** - Pre-built step sequences for common project types
+- **Comments/discussion** - Back-and-forth before final decision
+- **File versioning** - Track file changes across re-submissions
+
+## What I'd Do Next
+
+1. **Email notifications** - Notify clients when steps are ready, consultants when responses come in
+2. **Step dependencies** - Lock future steps until previous ones are approved
+3. **Project templates** - Save common approval sequences
+4. **Rich text descriptions** - Markdown support
+5. **File preview** - In-app preview for PDFs and images
+
+## Tech Stack
+
+- **Frontend**: Next.js 15 (App Router)
+- **Backend/DB**: Supabase (Auth + PostgreSQL + Storage)
+- **Hosting**: Vercel
+- **Styling**: Tailwind CSS
+
+## Setup
+
+### 1. Clone and install
+
+```bash
+npm install
+```
+
+### 2. Set up Supabase
+
+1. Create a new project at [supabase.com](https://supabase.com)
+2. Run the schema in `supabase/schema.sql` in the SQL Editor
+3. Copy your project URL and anon key
+
+### 3. Configure environment
+
+```bash
+cp .env.local.example .env.local
+```
+
+Edit `.env.local`:
+```
+NEXT_PUBLIC_SUPABASE_URL=your_supabase_url
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
+NEXT_PUBLIC_APP_URL=http://localhost:3000
+```
+
+### 4. Run locally
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 5. Deploy to Vercel
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+vercel
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Add the same environment variables in Vercel project settings.
 
-## Learn More
+## Database Schema
 
-To learn more about Next.js, take a look at the following resources:
+- `projects` - Client projects with name and contact info
+- `approval_steps` - Sequential approval stages within a project
+- `step_responses` - Audit trail of all approve/reject decisions
+- `step_files` - File attachments for each step
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Row Level Security ensures consultants only see their own projects, while public tokens allow client access to specific steps.
